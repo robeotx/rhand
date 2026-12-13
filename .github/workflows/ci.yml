@@ -23,7 +23,8 @@ jobs:
       # SHA is the head of its `stable` branch (2026-10-16).
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch head
         with:
-          toolchain: stable
+          # Match the release toolchain so new lints do not change the gate mid-release.
+          toolchain: "1.96.0"
           components: clippy, rustfmt
       - name: Keep Git discovery fixtures outside the checkout and /tmp
         run: echo "CARGO_TARGET_DIR=$RUNNER_TEMP/rhand-target" >> "$GITHUB_ENV"
