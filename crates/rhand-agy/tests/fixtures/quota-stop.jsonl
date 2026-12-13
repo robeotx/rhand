@@ -1,0 +1,2 @@
+{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"e23a981c-c8be-4930-8a64-2e72c99951c0","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"\n⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 123h17m39s.\n"}}}}
+{"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":150098,"outputTokens":32448,"cachedReadTokens":1622305,"cachedWriteTokens":0,"thoughtTokens":8219,"totalTokens":1804851}},"id":4}

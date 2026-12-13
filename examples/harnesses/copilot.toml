@@ -1,0 +1,23 @@
+# GitHub Copilot CLI via `copilot -p`.
+# Sources (fetched 2026-10-21): https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference
+#   and .../cli-command-reference. Level: doc-derived, NEVER RUN here (no binary on this host).
+# Documented: `-p PROMPT` non-interactive; `-s` suppresses stats/decoration (agent response only); --model=MODEL;
+#   --allow-all-tools / --allow-tool=TOOL / --deny-tool / --allow-all (alias --yolo); --no-ask-user;
+#   --output-format text|json (JSONL; no -p event schema documented, so unused here).
+# Auth: token env precedence COPILOT_GITHUB_TOKEN > GH_TOKEN > GITHUB_TOKEN (classic ghp_ tokens unsupported). Ambient
+#   tokens can silently replace the stored `copilot login`, hence billing_sensitive_env. Subscription requirement is not
+#   stated on the fetched pages (UNVERIFIED; Copilot is a paid/entitled GitHub feature).
+# Exit codes for -p runs are not documented; success is exit-status only, by explicit opt-in.
+[harnesses.copilot]
+display_name = "GitHub Copilot CLI"
+bin = "copilot"
+args = ["-p", "{prompt}", "--silent", "--no-ask-user"]
+prompt = "arg"          # -p takes the prompt as its value
+model_args = ["--model={model}"]
+output = "text"
+success = "exit_code"
+billing_sensitive_env = ["COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"]
+version_args = ["--version"]
+[harnesses.copilot.perms]
+workspace-write = ["--allow-tool=write"]   # doc example: --allow-tool='shell(npm:*), write'; scope of bare `write` UNVERIFIED
+yolo = ["--allow-all"]                     # = --allow-all-tools --allow-all-paths --allow-all-urls

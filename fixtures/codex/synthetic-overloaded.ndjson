@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a16200-0000-7000-8000-000000000002"}
+{"type":"turn.started"}
+{"type":"error","message":"Reconnecting... 1/5 (unexpected status 503 Service Unavailable: upstream connect error)"}
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 503 Service Unavailable: upstream connect error)"}
+{"type":"turn.failed","error":{"message":"exceeded retry limit, last status: 503 Service Unavailable"}}

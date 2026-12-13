@@ -1,0 +1,29 @@
+# Factory Droid via `droid exec`.
+# Source: https://docs.factory.com/cli/droid-exec/overview (fetched 2026-10-21; docs.factory.ai 308-redirects there).
+# Level: doc-derived, NEVER RUN here.
+# Documented: prompt as arg, `-f FILE`, or stdin; -o/--output-format text|json|stream-json|stream-jsonrpc|acp;
+#   --auto low|medium|high; --skip-permissions-unsafe; -m/--model; -r/--reasoning-effort (levels per model, not listed);
+#   -s/--session-id; --cwd. JSON output = one object: type "result", subtype "success", is_error, result, session_id,
+#   usage{... factory_credits}. Runs are READ-ONLY by default. Docs warn: "Exit 0 means Droid finished, not that the task
+#   succeeded" -- hence success is the result object's subtype, not the exit status.
+# Auth: FACTORY_API_KEY (fk-...). Billing: Factory credits (usage.factory_credits); plan details not fetched.
+[harnesses.droid]
+display_name = "Factory Droid"
+bin = "droid"
+args = ["exec", "--output-format", "json"]
+prompt = "stdin"        # `echo ... | droid exec` is documented
+model_args = ["--model", "{model}"]
+effort_args = ["--reasoning-effort", "{effort}"]   # `efforts` left empty: the valid levels depend on the model
+output = "json"
+text_pointer = "/result"
+session_id_pointer = "/session_id"
+success = "json_pointer"
+success_pointer = "/subtype"
+success_equals = "success"
+error_pointer = "/is_error"
+billing_sensitive_env = ["FACTORY_API_KEY"]
+version_args = ["--version"]
+[harnesses.droid.perms]
+read-only = []                                   # the documented default: no flag
+workspace-write = ["--auto", "low"]              # "low-risk file creation and edits"
+yolo = ["--skip-permissions-unsafe"]             # command blocks still apply; cannot combine with --auto

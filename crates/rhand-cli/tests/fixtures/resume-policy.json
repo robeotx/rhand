@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "roles": {
+    "director": 500000,
+    "coordinator": 600000,
+    "builder": 500000,
+    "task": 500000,
+    "lead": 450000
+  },
+  "reserve_tokens": 50000
+}

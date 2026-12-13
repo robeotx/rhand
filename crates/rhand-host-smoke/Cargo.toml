@@ -1,0 +1,21 @@
+[package]
+name = "rhand-host-smoke"
+description = "Test-only Rust host that mounts rhand-cli (DESIGN hosted T10); never shipped"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "hostsmoke"
+path = "src/main.rs"
+
+[dependencies]
+rhand-cli = { path = "../rhand-cli" }
+
+[dev-dependencies]
+assert_cmd.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true

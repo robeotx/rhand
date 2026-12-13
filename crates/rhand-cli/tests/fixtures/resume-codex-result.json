@@ -1,0 +1,43 @@
+{
+  "schema": "rhand.run_result/v1",
+  "run_id": "01M6YSQW5V7JYCMKAY0HCWATYG",
+  "status": "failed",
+  "harness": {
+    "id": "codex"
+  },
+  "route": {
+    "declared_billing": "unknown",
+    "effective_billing": "subscription"
+  },
+  "model": {},
+  "perms": "native",
+  "usage": {
+    "input_tokens": 18005,
+    "output_tokens": 35,
+    "cache_read_tokens": 12416,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "context": {
+    "thread_id": "01a1bd9b-f247-71c2-a2e1-527bbe3ba88e",
+    "turn_id": "01a1bd9b-f2a9-78d3-9dbb-852e76eb4815",
+    "input_tokens": 30421,
+    "output_tokens": 35,
+    "cached_input_tokens": 12416,
+    "context_window": 258400,
+    "source": "codex.app_server.tokenUsage.last",
+    "observed_at": "2026-11-09T00:01:25.026Z",
+    "estimated": true,
+    "staleness": "last_request"
+  },
+  "exit": {
+    "code": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "started_at": "2026-11-09T00:01:15.964Z",
+  "finished_at": "2026-11-09T00:01:25.173Z",
+  "duration_ms": 9209,
+  "run_dir": ".",
+  "native_session_id": "01a1bd9b-f247-71c2-a2e1-527bbe3ba88e"
+}

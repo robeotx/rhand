@@ -1,0 +1,714 @@
+# rhand built-in defaults. Loaded with include_str! and overlaid by the user file
+# ($RHAND_CONFIG or ~/.config/rhand/config.toml) and the project file (./.rhand.toml).
+# Facts checked 2026-10-21 against: claude 2.1.308, codex-cli 0.163.0, gemini 0.42.0.
+# Anything not live-verified is marked "# unverified".
+
+[defaults]
+harness = "claude"
+timeout_secs = 3600
+# perms is deliberately unset: `native` (pass nothing) is the built-in fallback.
+
+# Permission ceiling for runs requested through `rhand mcp`. Builtin/user config only: a project
+# file that sets [mcp] is an error. Order: read-only < workspace-write < yolo. Explicit native is unbounded and needs a yolo ceiling.
+[mcp]
+max_perms = "workspace-write"
+
+# ---------------------------------------------------------------- model aliases
+# `-m <alias>` -> harness + native id. An alias fixes the harness; passing `-H`
+# with an alias that belongs to another harness is an error.
+
+# Price cards: USD per million tokens, checked 2026-12-09 (earlier rows carry their
+# own check date). Unknown models have no fallback rate. User [prices.<id>] entries
+# replace whole rows. Native cost wins.
+[prices.gpt-6-luna]
+input = 0.10
+cache_read = 0.01
+cache_write = 0.125
+output = 0.50
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6-luna"
+date = "2026-11-11"
+basis = "Standard text-token rates; excludes tools, regional and service-tier modifiers"
+
+[prices."gpt-6.1-terra"]
+input = 1.0
+cache_read = 0.05
+cache_write = 1.25
+output = 5.0
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+date = "2026-12-09"
+basis = "Standard text-token rates (30m cache write); excludes tools, regional, long-context (>272K) and service-tier modifiers"
+
+[prices."gpt-6.1-sol"]
+input = 2.0
+cache_read = 0.10
+cache_write = 2.50
+output = 10.0
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+date = "2026-11-11"
+basis = "Standard text-token rates; excludes tools, regional and service-tier modifiers"
+
+[prices."gpt-6.2-sol"]
+input = 2.0
+cache_read = 0.10
+cache_write = 2.50
+output = 10.0
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+date = "2026-12-09"
+basis = "Standard text-token rates (30m cache write); excludes tools, regional, long-context (>272K) and service-tier modifiers"
+
+[prices.gpt-6-astra]
+input = 10.0
+cache_read = 1.0
+cache_write = 12.50
+output = 50.0
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6-astra"
+date = "2026-11-11"
+basis = "Standard text-token rates; excludes tools, regional and service-tier modifiers"
+
+[prices."gpt-6.2-astra"]
+input = 8.0
+cache_read = 0.40
+cache_write = 10.0
+output = 40.0
+max_prompt_tokens = 272000
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+date = "2026-12-09"
+basis = "Standard text-token rates (30m cache write); excludes tools, regional, long-context (>272K) and service-tier modifiers"
+
+[prices.claude-fable-5-2]
+input = 8.0
+cache_read = 0.20
+cache_write = 10.0
+output = 40.0
+source_url = "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+date = "2026-11-11"
+basis = "Release 2026-11-09; cache rates per https://platform.claude.com/docs/en/about-claude/pricing checked 2026-11-11; write assumes 5-minute TTL; excludes tools and fast mode"
+
+[prices.claude-opus-5-5]
+input = 4.0
+cache_read = 0.20
+cache_write = 5.0
+output = 20.0
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+date = "2026-11-11"
+basis = "Standard text tokens; cache write assumes 5-minute TTL; excludes tools and fast mode"
+
+[prices.claude-sonnet-5-5]
+input = 2.0
+cache_read = 0.10
+cache_write = 2.50
+output = 10.0
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+date = "2026-11-11"
+basis = "Standard text tokens; cache write assumes 5-minute TTL; excludes tools and fast mode"
+
+[prices.claude-haiku-5-5]
+input = 0.10
+cache_read = 0.01
+cache_write = 0.125
+output = 0.50
+max_prompt_tokens = 100000
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+date = "2026-11-11"
+basis = "Standard text tokens; cache write assumes 5-minute TTL; excludes tools and fast mode"
+
+[prices."muse-ember-1.0"]
+input = 0.10
+cache_read = 0.004
+output = 0.50
+max_prompt_tokens = 200000
+source_url = "https://research.meta.ai/blog/muse-ember"
+date = "2026-11-11"
+basis = "Standard text tokens, release 2026-11-09; cache-write rate unpublished; cached/input overlap in Muse Code is unknown"
+
+[prices."muse-ember-1.1"]
+input = 0.07
+cache_read = 0.002
+output = 0.35
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+date = "2026-12-09"
+basis = "Standard mode text tokens; no long-context tier; cache-write rate unpublished; cached/input overlap in Muse Code is unknown"
+
+[prices."muse-wonder-1.0"]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://dev.meta.ai/docs/pricing-rate-limits"
+date = "2026-12-09"
+basis = "Standard mode text tokens; no long-context tier; cache-write rate unpublished; excludes search grounding; cached/input overlap in Muse Code is unknown"
+
+# Google Gemini / agy models: keyed by both the base Gemini API id and each agy
+# effort-suffixed id because `cost_for` matches exact ids and agy encodes effort
+# in `model.requested` (Google's Paid Tier rates do not vary by thinking effort).
+[prices.gemini-4-neon]
+input = 3.0
+cache_read = 0.15
+output = 15.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates (output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-neon-low]
+input = 3.0
+cache_read = 0.15
+output = 15.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-neon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-neon-medium]
+input = 3.0
+cache_read = 0.15
+output = 15.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-neon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-neon-high]
+input = 3.0
+cache_read = 0.15
+output = 15.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-neon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-neon-xhigh]
+input = 3.0
+cache_read = 0.15
+output = 15.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-neon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-hydrogen]
+input = 1.50
+cache_read = 0.075
+output = 7.50
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates (output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-hydrogen-low]
+input = 1.50
+cache_read = 0.075
+output = 7.50
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-hydrogen (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-hydrogen-medium]
+input = 1.50
+cache_read = 0.075
+output = 7.50
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-hydrogen (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-hydrogen-high]
+input = 1.50
+cache_read = 0.075
+output = 7.50
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-hydrogen (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-hydrogen-xhigh]
+input = 1.50
+cache_read = 0.075
+output = 7.50
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-hydrogen (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-argon]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates (output includes thinking tokens; implicit caching only, no cache-write rate; deprecated, routes to gemini-4-carbon from 2026-12-15 at same rates); excludes grounding tools"
+
+[prices.gemini-4-argon-low]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-argon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate; deprecated, routes to gemini-4-carbon from 2026-12-15 at same rates); excludes grounding tools"
+
+[prices.gemini-4-argon-medium]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-argon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate; deprecated, routes to gemini-4-carbon from 2026-12-15 at same rates); excludes grounding tools"
+
+[prices.gemini-4-argon-high]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-argon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate; deprecated, routes to gemini-4-carbon from 2026-12-15 at same rates); excludes grounding tools"
+
+[prices.gemini-4-carbon]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates (output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-carbon-low]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-carbon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-carbon-medium]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-carbon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices.gemini-4-carbon-high]
+input = 4.0
+cache_read = 0.20
+output = 20.0
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard text-token rates for gemini-4-carbon (agy effort suffix; output includes thinking tokens; implicit caching only, no cache-write rate); excludes grounding tools"
+
+[prices."gemini-3.8-flash"]
+input = 0.75
+cache_read = 0.075
+output = 3.75
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard introductory rates through 2026-12-31 (standard $1.50/$0.15/$7.50 from 2027-01-01; output includes thinking tokens; cache storage billed hourly, no cache-write rate); excludes grounding tools"
+
+[prices."gemini-3.8-flash-low"]
+input = 0.75
+cache_read = 0.075
+output = 3.75
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard introductory rates for gemini-3.8-flash through 2026-12-31 (agy effort suffix; standard $1.50/$0.15/$7.50 from 2027-01-01; output includes thinking tokens; cache storage billed hourly, no cache-write rate); excludes grounding tools"
+
+[prices."gemini-3.8-flash-medium"]
+input = 0.75
+cache_read = 0.075
+output = 3.75
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard introductory rates for gemini-3.8-flash through 2026-12-31 (agy effort suffix; standard $1.50/$0.15/$7.50 from 2027-01-01; output includes thinking tokens; cache storage billed hourly, no cache-write rate); excludes grounding tools"
+
+[prices."gemini-3.8-flash-high"]
+input = 0.75
+cache_read = 0.075
+output = 3.75
+source_url = "https://aistudio.google.com/docs/pricing"
+date = "2026-12-09"
+basis = "Paid Tier Standard introductory rates for gemini-3.8-flash through 2026-12-31 (agy effort suffix; standard $1.50/$0.15/$7.50 from 2027-01-01; output includes thinking tokens; cache storage billed hourly, no cache-write rate); excludes grounding tools"
+
+# Claude Code accepts opus|sonnet|haiku|fable as latest-model aliases natively
+# (`claude --help`, 2.1.308), so these track the newest model without edits.
+[models.opus]
+harness = "claude"
+id = "opus"
+description = "Claude Code's native 'opus' alias (latest Opus)"
+served_match = ["claude-opus-*"]
+
+[models.sonnet]
+harness = "claude"
+id = "sonnet"
+description = "Claude Code's native 'sonnet' alias (latest Sonnet)"
+served_match = ["claude-sonnet-*"]
+
+[models.haiku]
+harness = "claude"
+id = "haiku"
+description = "Claude Code's native 'haiku' alias (latest Haiku)"
+served_match = ["claude-haiku-*"]
+
+[models.fable]
+harness = "claude"
+id = "claude-fable-5-2"
+description = "Fable 5.2 pinned to its full id (the native 'fable' alias also exists; verified live 2026-11-10, Claude Code 2.1.322)"
+served_match = ["claude-fable-*"]
+
+# Muse Ember: `muse-ember` follows the newest Ember. Since 2026-12-08 that is catalog row
+# `muse-ember-1.1` (Muse Code 1.4.25 provider catalog: visible, 1,007,997-token context, 128k output,
+# efforts minimal..max). `muse-ember-1.0` stays selectable by its own alias. The 1.0 id was verified
+# live 2026-11-10. `muse model-profile show` accepts any string, so it is not evidence of a
+# real id; the catalog (~/.local/share/muse/model-catalog/) is. No served_match: the id is exact.
+[models.muse-ember]
+harness = "muse"
+id = "muse-ember-1.1"
+description = "Meta Muse Ember 1.1 on Muse Code (newest Ember; native default effort high)"
+
+[models."muse-ember-1.0"]
+harness = "muse"
+id = "muse-ember-1.0"
+description = "Meta Muse Ember 1.0 on Muse Code, pinned (released 2026-10-01)"
+
+# Codex names from ~/.codex/models_cache.json (codex 0.163.0, 2026-10-21).
+# 2026-11-17: gpt, gpt-astra, sol and astra follow the 6.2 models (Codex ids gpt-6.2-*; the chatgpt-6.2-* names are refused for ChatGPT accounts). Published 6.2 prices added 2026-12-09.
+[models.gpt]
+harness = "codex"
+id = "gpt-6.2-sol"
+description = "Codex 'latest workhorse model for coding and everyday work'"
+
+# Verified in the Codex 0.163.0 models cache, 2026-10-26.
+[models.gpt-terra]
+harness = "codex"
+id = "gpt-6.1-terra"
+description = "GPT-6.1 Terra Codex model"
+
+[models.gpt-mini]
+harness = "codex"
+id = "gpt-6-luna"
+description = "Codex 'fast and affordable model for easier tasks'"
+
+[models.gpt-astra]
+harness = "codex"
+id = "gpt-6.2-astra"
+description = "Codex 'frontier intelligence for the most demanding work'"
+
+# agy model families from `agy models`.
+# Effort is a suffix of the native id; omitted effort selects medium.
+[models.carbon]
+harness = "agy"
+id = "gemini-4-carbon"
+description = "carbon via agy (effort encoded in model id)"
+efforts = ["low", "medium", "high"]
+default_effort = "medium"
+
+[models.argon]
+harness = "agy"
+id = "gemini-4-carbon"
+description = "argon via agy (deprecated by agy; now points at gemini-4-carbon, effort encoded in model id)"
+efforts = ["low", "medium", "high"]
+default_effort = "medium"
+
+[models.hydrogen]
+harness = "agy"
+id = "gemini-4-hydrogen"
+description = "hydrogen via agy (effort encoded in model id)"
+efforts = ["low", "medium", "high", "xhigh"]
+default_effort = "medium"
+
+[models.neon]
+harness = "agy"
+id = "gemini-4-neon"
+description = "neon via agy (effort encoded in model id; requires account access)"
+efforts = ["low", "medium", "high", "xhigh"]
+default_effort = "medium"
+
+[models.flash]
+harness = "agy"
+id = "gemini-3.8-flash"
+description = "flash via agy (effort encoded in model id)"
+efforts = ["low", "medium", "high"]
+default_effort = "medium"
+retired = "agy no longer serves gemini-3.8-flash. Use -m carbon (gemini-4-carbon), -m hydrogen or -m neon; see `rhand list models`."
+
+[models.gemini-pro]
+harness = "agy"
+id = "gemini-4-carbon"
+description = "gemini-pro via agy (points at gemini-4-carbon; agy no longer serves gemini-4-argon, effort encoded in model id)"
+efforts = ["low", "medium", "high"]
+default_effort = "medium"
+
+[models.gemini-flash]
+harness = "agy"
+id = "gemini-3.8-flash"
+description = "gemini-flash via agy (effort encoded in model id)"
+efforts = ["low", "medium", "high"]
+default_effort = "medium"
+retired = "agy no longer serves gemini-3.8-flash. Use -m carbon (gemini-4-carbon), -m hydrogen or -m neon; see `rhand list models`."
+
+# Retired direct API alias kept for its migration message.
+[models.deepseek-chat]
+retired = "use `rhand call --provider deepseek -m deepseek-chat`"
+harness = "api"
+id = "deepseek-chat"
+description = "Former DeepSeek direct API alias"
+
+# Models served through Claude Code via a route. `route` binds the alias, so `-m minimax` alone works.
+[models.minimax]
+harness = "claude"
+id = "MiniMax-M4[1m]"           # native model id for the 1M context window
+description = "MiniMax M4 (served through route minimax-in-claude, implied; default effort medium)"
+route = "minimax-in-claude"
+served_match = ["MiniMax-M4*"]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+default_effort = "medium"
+
+[models.minimax-m4]
+harness = "claude"
+id = "MiniMax-M4[1m]"
+description = "MiniMax M4 pinned (served through route minimax-in-claude, implied; default effort medium)"
+route = "minimax-in-claude"
+served_match = ["MiniMax-M4*"]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+default_effort = "medium"
+
+[models.minimax-m3]
+harness = "claude"
+id = "MiniMax-M3[1m]"
+description = "MiniMax M3 legacy, pinned (served through route minimax-in-claude, implied; thinking off by default)"
+route = "minimax-in-claude"
+served_match = ["MiniMax-M3*"]
+
+[models.minimax-api]
+retired = "use `rhand call --provider minimax -m MiniMax-M4`"
+harness = "api"
+id = "MiniMax-M4"
+description = "Former MiniMax direct API alias"
+route = "minimax-api"
+served_match = ["MiniMax-M4*"]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+default_effort = "medium"
+
+[models.kimi]
+harness = "claude"
+id = "kimi-for-coding"
+description = "Kimi K2.7 Coding, 256K (served through route kimi-in-claude, implied)"
+route = "kimi-in-claude"
+
+# ---------------------------------------------------------------- presets (-c)
+# `effort` vocab: claude low|medium|high|xhigh|max; codex low|medium|high|xhigh|max|ultra
+# (from `claude --help` and the codex models cache). Adapters reject unsupported values.
+
+[presets.opus-high]
+description = "Claude Opus, high effort"
+harness = "claude"
+model = "opus"
+effort = "high"
+
+[presets.sonnet]
+description = "Claude Sonnet, medium effort"
+harness = "claude"
+model = "sonnet"
+effort = "medium"
+
+[presets.haiku-fast]
+description = "cheapest Claude model (haiku), fast"
+harness = "claude"
+model = "haiku"
+
+[presets.codex-high]
+description = "Codex workhorse model, high reasoning"
+harness = "codex"
+model = "gpt"
+effort = "high"
+
+[presets.codex-mini]
+description = "cheapest Codex preset (mini model, low reasoning)"
+harness = "codex"
+model = "gpt-mini"
+effort = "low"
+
+[presets.gemini-flash-yolo]
+description = "Gemini Flash via agy with all permission prompts bypassed (unattended; use in a sandbox)"
+harness = "agy"
+model = "gemini-flash"
+perms = "yolo"
+retired = "agy no longer serves gemini-3.8-flash. Use -m carbon (gemini-4-carbon), -m hydrogen or -m neon with --perms yolo; see `rhand list models`."
+
+[presets.sonnet-yolo]
+description = "Claude Sonnet with all permission prompts bypassed (unattended; use in a sandbox)"
+harness = "claude"
+model = "sonnet"
+effort = "medium"
+perms = "yolo"
+
+# cursor / muse: doc-derived adapters, never run live. No model is set on purpose: no model id
+# is documented for either, so the CLI's own default is used (pass -m <id> to choose one).
+[presets.cursor]
+description = "Cursor CLI (cursor-agent) with its own default model"   # unverified: adapter never run live
+harness = "cursor"
+
+[presets.muse]
+description = "Meta Muse Code with its own default model"
+harness = "muse"
+
+[presets.deepseek]
+retired = "use `rhand call --provider deepseek -m deepseek-chat`"
+description = "DeepSeek chat through the direct API on the DeepSeek pay-as-you-go key"
+harness = "api"
+model = "deepseek-chat"
+route = "deepseek"
+
+# ---------------------------------------------------------------- routes (--route)
+# A route is an env overlay + a billing declaration. ${VAR} in env values is
+# expanded from the calling process env; a missing/empty var is an error.
+# User-config example with fail-closed key files, model allowlist, and expiry:
+# [routes.temp-api]
+# harness = "api"
+# billing = "payg"
+# model = "example-model-1"
+# models = ["example-model-1"]           # allowed native model ids after alias resolution
+# expires_at = "2026-12-31T23:59:59Z"    # RFC 3339 with offset; refuses after, caps timeout before
+# [routes.temp-api.env_files]
+# RHAND_API_KEY = "~/.secrets/temp.key"  # regular 0600/0400 file, single line, owned by current uid
+
+[routes.claude-subscription]
+description = "Claude Code on the logged-in Claude subscription: strips env that would redirect billing to API credits"
+harness = "claude"
+billing = "subscription"
+env_unset = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+
+# These endpoints use Bearer auth via ANTHROPIC_AUTH_TOKEN. Strip ANTHROPIC_API_KEY
+# to avoid conflicting authentication, and strip CLAUDE_CODE_EFFORT_LEVEL so an ambient
+# value cannot override --effort. Override MINIMAX_API_KEY / KIMI_API_KEY in
+# your config if your credentials use different environment variable names.
+[routes.minimax-in-claude]
+description = "MiniMax M4 coding plan inside Claude Code (Anthropic-compatible endpoint)"
+harness = "claude"
+billing = "coding_plan"
+env_unset = ["ANTHROPIC_API_KEY", "CLAUDE_CODE_EFFORT_LEVEL"]
+[routes.minimax-in-claude.env]
+ANTHROPIC_BASE_URL = "https://api.minimax.io/anthropic"
+ANTHROPIC_AUTH_TOKEN = "${MINIMAX_API_KEY}"
+CLAUDE_CODE_ALWAYS_ENABLE_EFFORT = "1"
+# 1M window: CC clamps unknown (non claude-*) models to a 200k ceiling; both keys are needed.
+# Ceiling mechanism probe-verified for Kimi, inferred (not separately probed) for MiniMax.
+CLAUDE_CODE_MAX_CONTEXT_TOKENS = "1000000"
+CLAUDE_CODE_AUTO_COMPACT_WINDOW = "1000000"
+# MiniMax's own Claude Code setup maps all default-model vars to M4; -m minimax-m3 background
+# calls therefore use M4.
+ANTHROPIC_DEFAULT_OPUS_MODEL = "MiniMax-M4[1m]"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "MiniMax-M4[1m]"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "MiniMax-M4[1m]"
+
+[routes.kimi-in-claude]
+description = "Kimi K2.7 Coding plan inside Claude Code (Anthropic-compatible endpoint)"
+harness = "claude"
+billing = "coding_plan"
+env_unset = ["ANTHROPIC_API_KEY", "CLAUDE_CODE_EFFORT_LEVEL"]
+[routes.kimi-in-claude.env]
+ANTHROPIC_BASE_URL = "https://api.kimi.com/coding"
+ANTHROPIC_AUTH_TOKEN = "${KIMI_API_KEY}"
+CLAUDE_CODE_ALWAYS_ENABLE_EFFORT = "1"
+CLAUDE_CODE_MAX_CONTEXT_TOKENS = "262144"
+CLAUDE_CODE_AUTO_COMPACT_WINDOW = "262144"
+# unverified: same default-model env note as minimax-in-claude.
+ANTHROPIC_DEFAULT_OPUS_MODEL = "kimi-for-coding"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "kimi-for-coding"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "kimi-for-coding"
+
+[routes.codex-chatgpt]
+description = "Codex on the logged-in ChatGPT subscription: strips env that would switch to API-key billing"
+harness = "codex"
+billing = "subscription"
+env_unset = ["OPENAI_API_KEY", "CODEX_API_KEY"]
+
+[routes.muse-subscription]
+description = "Meta Muse Code on the logged-in Muse subscription: strips env that would switch to API-key billing"
+harness = "muse"
+billing = "subscription"
+env_unset = ["META_API_KEY"]
+
+# ---- direct API routes (harness `api`). The key never leaves the env:
+# RHAND_API_KEY is expanded from the caller's env at resolve time and redacted when displayed.
+[routes.deepseek]
+description = "DeepSeek API (OpenAI-compatible wire), pay-as-you-go"
+harness = "api"
+model = "deepseek-chat"
+billing = "payg"
+[routes.deepseek.env]
+RHAND_API_WIRE = "openai"
+RHAND_API_BASE_URL = "https://api.deepseek.com"
+RHAND_API_KEY = "${DEEPSEEK_API_KEY}"
+
+[routes.openrouter]
+description = "OpenRouter (OpenAI-compatible wire), pay-as-you-go; model ids look like vendor/model"
+harness = "api"
+billing = "payg"
+[routes.openrouter.env]
+RHAND_API_WIRE = "openai"
+RHAND_API_BASE_URL = "https://openrouter.ai/api/v1"
+RHAND_API_KEY = "${OPENROUTER_API_KEY}"
+
+[routes.anthropic-api]
+harness = "api"
+retired = "use `rhand call --provider anthropic -m <native-model-id>`"
+
+[routes.anthropic]
+description = "Anthropic Messages API with an API key (metered, NOT the Claude subscription)"
+harness = "api"
+billing = "payg"
+[routes.anthropic.env]
+RHAND_API_WIRE = "anthropic"
+RHAND_API_BASE_URL = "https://api.anthropic.com"
+RHAND_API_KEY = "${ANTHROPIC_API_KEY}"
+
+[routes.openai-api]
+harness = "api"
+retired = "use `rhand call --provider openai -m <native-model-id>`"
+
+[routes.openai]
+description = "OpenAI API with an API key (metered, NOT the ChatGPT subscription)"
+harness = "api"
+billing = "payg"
+[routes.openai.env]
+RHAND_API_WIRE = "openai"
+RHAND_API_BASE_URL = "https://api.openai.com/v1"
+RHAND_API_KEY = "${OPENAI_API_KEY}"
+
+[routes.minimax-api]
+harness = "api"
+retired = "use `rhand call --provider minimax -m MiniMax-M4`"
+
+[routes.minimax]
+description = "MiniMax M4 coding plan via direct Anthropic-compatible API"
+harness = "api"
+model = "MiniMax-M4"
+billing = "coding_plan"
+default_effort = "medium"
+served_match = ["MiniMax-M4*"]
+[routes.minimax.env]
+RHAND_API_WIRE = "anthropic"
+RHAND_API_BASE_URL = "https://api.minimax.io/anthropic"
+RHAND_API_KEY = "${MINIMAX_API_KEY}"
+RHAND_API_MAX_TOKENS = "32000"
+
+# Family short names; legacy aliases above continue to work.
+[models.sol]
+harness = "codex"
+id = "gpt-6.2-sol"
+description = "sol family"
+
+[models.terra]
+harness = "codex"
+id = "gpt-6.1-terra"
+description = "terra family"
+
+[models.luna]
+harness = "codex"
+id = "gpt-6-luna"
+description = "luna family"
+
+[models.astra]
+harness = "codex"
+id = "gpt-6.2-astra"
+description = "astra family"
+
+[models.ember]
+harness = "muse"
+id = "muse-ember-1.1"
+description = "ember family"
+
+# agy is a native ACP adapter. Policy-pinned agy/gemini declarations are refused.

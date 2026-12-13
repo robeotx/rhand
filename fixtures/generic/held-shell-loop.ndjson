@@ -1,0 +1,12 @@
+{"dir":"in","line":"{\"id\":\"prompt\",\"text\":\"hello\",\"type\":\"user\"}"}
+{"dir":"out","line":"{\"type\":\"got\",\"id\":\"prompt\"}"}
+{"dir":"out","line":"{\"type\":\"text\",\"t\":\"reply to prompt\"}"}
+{"dir":"out","line":"{\"type\":\"idle\"}"}
+{"dir":"in","line":"{\"id\":\"m1\",\"text\":\"one\",\"type\":\"user\"}"}
+{"dir":"in","line":"{\"id\":\"m2\",\"text\":\"two \\\"quoted\\\"\",\"type\":\"user\"}"}
+{"dir":"out","line":"{\"type\":\"got\",\"id\":\"m1\"}"}
+{"dir":"out","line":"{\"type\":\"text\",\"t\":\"reply to m1\"}"}
+{"dir":"out","line":"{\"type\":\"idle\"}"}
+{"dir":"out","line":"{\"type\":\"got\",\"id\":\"m2\"}"}
+{"dir":"out","line":"{\"type\":\"text\",\"t\":\"reply to m2\"}"}
+{"dir":"out","line":"{\"type\":\"idle\"}"}

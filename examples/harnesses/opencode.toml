@@ -1,0 +1,20 @@
+# OpenCode (sst/opencode) via `opencode run`.
+# Source: https://opencode.ai/docs/cli/ (fetched 2026-10-21). Level: doc-derived, NEVER RUN here (no binary on this host).
+# Documented: `opencode run [message..]` positional prompt; -m/--model "provider/model"; --variant (provider-specific
+#   reasoning effort); --auto "auto-approve permissions not explicitly denied"; --format default|json; --dir; -c/-s sessions.
+# NOT documented on that page: the `--format json` event schema and exit codes. So this uses the default (text) format and
+#   accepts exit status as terminal evidence by explicit opt-in. Switching to --format json needs a captured sample first.
+# Auth/billing: `opencode auth login` credentials in ~/.local/share/opencode/auth.json PLUS provider keys found in the
+#   environment or a project .env at startup (which ones: not documented), so billing_sensitive_env is left empty. UNVERIFIED.
+[harnesses.opencode]
+display_name = "OpenCode"
+bin = "opencode"
+args = ["run"]
+prompt = "arg"          # positional message; stdin input is not documented
+model_args = ["--model", "{model}"]   # value form: provider/model
+effort_args = ["--variant", "{effort}"]  # provider-specific vocabulary, so `efforts` stays empty (no rhand-side check)
+output = "text"
+success = "exit_code"   # opt-in: no native success marker is documented for text output
+version_args = ["--version"]
+[harnesses.opencode.perms]
+yolo = ["--auto"]       # "auto-approve permissions not explicitly denied" (not a blanket bypass)

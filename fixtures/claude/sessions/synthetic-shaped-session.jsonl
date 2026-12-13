@@ -1,0 +1,18 @@
+{"type":"queue-operation","operation":"enqueue","timestamp":"2026-10-21T10:00:00.000Z","sessionId":"cccccccc-0000-4000-8000-000000000001","content":"hello"}
+{"type":"attachment","attachment":{"type":"hook_success","hookName":"SessionStart:startup","hookEvent":"SessionStart","content":"","stdout":"","stderr":"","exitCode":0,"durationMs":12},"timestamp":"2026-10-21T10:00:00.010Z","sessionId":"cccccccc-0000-4000-8000-000000000001","cwd":"/tmp/proj"}
+{"type":"attachment","attachment":{"type":"hook_success","hookName":"SessionStart:startup","hookEvent":"SessionStart","content":"","stdout":"","stderr":"/bin/sh: 1: [[: not found\n","exitCode":0,"durationMs":5},"timestamp":"2026-10-21T10:00:00.011Z","sessionId":"cccccccc-0000-4000-8000-000000000001","cwd":"/tmp/proj"}
+{"type":"attachment","attachment":{"type":"total_tokens_reminder","content":"budget"},"timestamp":"2026-10-21T10:00:00.020Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"attachment","attachment":{"type":"hook_additional_context","content":["Reminder: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"],"hookName":"PreToolUse:Agent","toolUseID":"toolu_x","hookEvent":"PreToolUse"},"timestamp":"2026-10-21T10:00:00.030Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"user","message":{"role":"user","content":"hello"},"timestamp":"2026-10-21T10:00:01.000Z","sessionId":"cccccccc-0000-4000-8000-000000000001","cwd":"/tmp/proj","uuid":"u1"}
+{"type":"attachment","attachment":{"type":"edited_text_file","filename":"/tmp/proj/README.md","snippet":""},"timestamp":"2026-10-21T10:00:01.100Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"attachment","attachment":{"type":"queued_command","prompt":"also check the tests","commandMode":"prompt"},"timestamp":"2026-10-21T10:00:01.200Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"assistant","message":{"id":"msg_1","role":"assistant","model":"claude-x","content":[{"type":"text","text":"hi"}],"usage":{"input_tokens":3,"output_tokens":1}},"timestamp":"2026-10-21T10:00:02.000Z","sessionId":"cccccccc-0000-4000-8000-000000000001","uuid":"a1"}
+{"type":"system","subtype":"turn_duration","durationMs":1234,"timestamp":"2026-10-21T10:00:02.100Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"system","subtype":"api_error","level":"error","error":{"status":529},"api_error_status":529,"timestamp":"2026-10-21T10:00:02.200Z","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"file-history-snapshot","messageId":"u1","snapshot":{"trackedFileBackups":{}}}
+{"type":"last-prompt","lastPrompt":"hello","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"ai-title","aiTitle":"Say hello","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"summary","summary":"Greeting exchange","leafUuid":"a1"}
+{"type":"permission-mode","permissionMode":"default","sessionId":"cccccccc-0000-4000-8000-000000000001"}
+{"type":"brand-new-record","x":1}
+not json

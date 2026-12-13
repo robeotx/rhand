@@ -1,0 +1,3 @@
+{"t":1.21,"d":"in","r":{"id":4,"method":"turn/steer","params":{"threadId":"00000000-0000-7000-8000-000000000001","expectedTurnId":"nope","input":[{"type":"text","text":"x","text_elements":[]}]}}}
+{"t":1.22,"d":"out","r":{"error":{"code":-32600,"message":"no active turn to steer"},"id":4}}
+{"t":1.22,"d":"out","r":{"error":{"code":-32600,"message":"no active turn to interrupt"},"id":5}}

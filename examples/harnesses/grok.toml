@@ -1,0 +1,20 @@
+# xAI Grok Build via `grok -p` (headless).
+# Source: https://docs.x.ai/build/cli/headless-scripting (fetched 2026-10-21). Level: doc-derived, NEVER RUN here.
+# Documented flags: -p/--single <PROMPT>; -m/--model; -s/--session-id; -r/--resume; -c/--continue; --cwd;
+#   --output-format plain|json|streaming-json; --always-approve; --no-auto-update (recommended for scripts/CI).
+# NOT documented: json/streaming-json schemas and exit codes. So `plain` + exit-status opt-in; do not guess a pointer.
+# Auth: `grok login` (subscription path) or an API key env var. The docs name XAI_API_KEY (ACP example); a third-party
+#   source names GROK_CODE_XAI_API_KEY. Both listed as billing-sensitive; which one the CLI honours is UNVERIFIED.
+#   Third-party sources say Grok Build is early-beta for SuperGrok Heavy subscribers (not from official docs).
+[harnesses.grok]
+display_name = "Grok Build"
+bin = "grok"
+args = ["-p", "{prompt}", "--output-format", "plain", "--no-auto-update"]
+prompt = "arg"
+model_args = ["--model", "{model}"]
+output = "text"
+success = "exit_code"
+billing_sensitive_env = ["XAI_API_KEY", "GROK_CODE_XAI_API_KEY"]
+version_args = ["--version"]
+[harnesses.grok.perms]
+yolo = ["--always-approve"]   # "Auto-approve tool executions"; which tools it covers is not documented

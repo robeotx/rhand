@@ -1,0 +1,5 @@
+{"type":"init","timestamp":"2026-10-22T05:06:00.000Z","session_id":"5a1e0000-0000-4000-8000-000000000007","model":"gemini-2.5-flash"}
+{"type":"message","timestamp":"2026-10-22T05:06:00.010Z","role":"user","content":"hi"}
+{"type":"future_record","timestamp":"2026-10-22T05:06:00.500Z"}
+not json at all
+{"type":"message","timestamp":"2026-10-22T05:06:01.000Z","role":"assistant","content":"partial","delta":true}

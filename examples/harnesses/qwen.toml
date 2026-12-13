@@ -1,0 +1,27 @@
+# Qwen Code (Gemini CLI fork) headless mode.
+# Source: https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/ (fetched 2026-10-21). Level: doc-derived.
+# Documented: --prompt/-p; --output-format/-o text|json|stream-json; --model/-m; --yolo/-y;
+#   --approval-mode plan|default|auto-edit|auto|yolo; --continue; --resume [id]; --system-prompt/--append-system-prompt.
+#   JSON message types system/assistant/result; result carries subtype "success", is_error, result, session_id, usage.
+#   Exit codes documented: 53 turn cap, 55 budget exceeded, 130 SIGINT (0/1 not described).
+# INFERENCE (unverified): the docs show the schema for `json` (one array printed at the end) and say `stream-json` emits
+#   "one JSON object per line"; this file assumes stream-json lines use the same message shapes. Confirm with a capture.
+# Auth: docs defer to a separate Authentication page (not fetched); billing_sensitive_env left empty rather than guessed.
+[harnesses.qwen]
+display_name = "Qwen Code"
+bin = "qwen"
+args = ["--prompt", "{prompt}", "--output-format", "stream-json"]
+prompt = "arg"
+model_args = ["--model", "{model}"]
+output = "jsonl"
+text_pointer = "/result"
+session_id_pointer = "/session_id"
+success = "json_pointer"
+success_pointer = "/subtype"      # system init has subtype "session_start", assistant lines have none
+success_equals = "success"
+error_pointer = "/is_error"
+version_args = ["--version"]
+[harnesses.qwen.perms]
+read-only = ["--approval-mode", "plan"]
+workspace-write = ["--approval-mode", "auto-edit"]
+yolo = ["--yolo"]

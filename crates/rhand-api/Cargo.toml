@@ -1,0 +1,18 @@
+[package]
+name = "rhand-api"
+description = "rhand api harness: Anthropic Messages + OpenAI-compatible chat, run as an `rhand __api` child"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[dependencies]
+rhand-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

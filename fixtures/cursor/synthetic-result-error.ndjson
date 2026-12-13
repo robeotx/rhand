@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","apiKeySource":"flag","cwd":"/work","session_id":"c6b62c6f-7ead-4fd6-9922-e952131177ff","model":"Auto","permissionMode":"default"}
+{"type":"result","subtype":"error","duration_ms":3,"duration_api_ms":3,"is_error":true,"result":"Not authenticated. Run agent login.","session_id":"c6b62c6f-7ead-4fd6-9922-e952131177ff"}

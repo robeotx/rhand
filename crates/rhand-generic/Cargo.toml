@@ -1,0 +1,17 @@
+[package]
+name = "rhand-generic"
+description = "rhand declarative harness adapter: add a CLI agent with TOML, no Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[dependencies]
+rhand-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

@@ -1,0 +1,39 @@
+[package]
+name = "rhand-runtime"
+description = "rhand runtime: process supervisor, durable run store, run handles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[dependencies]
+rhand-core.workspace = true
+rhand-config.workspace = true
+# Shared verified-launcher resolution for stale Muse override diagnostics.
+rhand-muse.workspace = true
+# Shared API wire-default endpoint classification for honest billing checks.
+rhand-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+schemars.workspace = true
+jsonschema.workspace = true
+tokio.workspace = true
+ulid.workspace = true
+libc.workspace = true
+dirs.workspace = true
+chrono.workspace = true
+# Host files (hosted mode, src/host.rs).
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# Adapter success-fixture replay through the real supervisor (tests/adapter_evidence.rs).
+rhand-claude.workspace = true
+rhand-codex.workspace = true
+rhand-gemini.workspace = true
+rhand-cursor.workspace = true
+# Mailbox held-branch tests drive the shipped declared transport (tests/mailbox_held.rs).
+rhand-generic.workspace = true

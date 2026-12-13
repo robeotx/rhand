@@ -1,0 +1,53 @@
+[package]
+name = "rhand-cli"
+default-run = "rhand"
+description = "rhand: run any coding agent you already pay for, through one honest interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[lib]
+name = "rhand_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rhand"
+path = "src/main.rs"
+
+[[bin]]
+name = "rhand-mock"
+path = "src/bin/rhand-mock.rs"
+
+[dependencies]
+rhand-core.workspace = true
+rhand-config.workspace = true
+rhand-runtime.workspace = true
+rhand-claude.workspace = true
+rhand-codex.workspace = true
+rhand-agy.workspace = true
+rhand-gemini.workspace = true
+rhand-generic.workspace = true
+rhand-api.workspace = true
+rhand-cursor.workspace = true
+rhand-muse.workspace = true
+rhand-mcp.workspace = true
+rhand-export.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+libc.workspace = true
+ulid.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true
+toml.workspace = true
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true

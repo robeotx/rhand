@@ -1,0 +1,21 @@
+# Kimi Code CLI (Moonshot) print mode.
+# Sources (fetched 2026-10-21): https://moonshotai.github.io/kimi-cli/en/reference/kimi-command.html and
+#   .../customization/print-mode.html. Level: doc-derived, NEVER RUN here.
+# Documented: --quiet = --print --output-format text --final-message-only; -p/--prompt (alias -c/--command);
+#   -m/--model; -w/--work-dir; exit codes 0 success, 1 non-retryable failure (config/auth/quota), 75 retryable
+#   (429/5xx/timeouts). stream-json is JSONL role messages (assistant/tool) with NO documented terminal/result marker,
+#   so this uses --quiet text output and accepts exit status by explicit opt-in.
+# NOTE: print mode implicitly enables --afk (tool calls auto-approved). There is no read-only posture in print mode, so
+#   `perms` is deliberately empty: a read-only/workspace-write request fails loud as unsupported. Exit 75 surfaces as
+#   harness_crash (message carries the status); the generic adapter cannot mark it retryable.
+# Auth: `kimi login` (browser OAuth); config ~/.kimi/config.toml. API-key env vars are NOT documented on the fetched pages,
+#   so billing_sensitive_env is left empty (UNVERIFIED, a known blind spot).
+[harnesses.kimi]
+display_name = "Kimi Code CLI"
+bin = "kimi"
+args = ["--quiet", "--prompt", "{prompt}"]
+prompt = "arg"
+model_args = ["--model", "{model}"]
+output = "text"
+success = "exit_code"
+version_args = ["--version"]

@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.5"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+repository = "https://github.com/robeotx/rhand"
+readme = "README.md"
+description = "Run coding agents and API endpoints through one honest interface"
+
+[workspace.dependencies]
+rhand-core = { path = "crates/rhand-core" }
+rhand-config = { path = "crates/rhand-config" }
+rhand-runtime = { path = "crates/rhand-runtime" }
+rhand-claude = { path = "crates/rhand-claude" }
+rhand-codex = { path = "crates/rhand-codex" }
+rhand-agy = { path = "crates/rhand-agy" }
+rhand-gemini = { path = "crates/rhand-gemini" }
+rhand-generic = { path = "crates/rhand-generic" }
+rhand-mcp = { path = "crates/rhand-mcp" }
+rhand-api = { path = "crates/rhand-api" }
+rhand-cursor = { path = "crates/rhand-cursor" }
+rhand-muse = { path = "crates/rhand-muse" }
+rhand-export = { path = "crates/rhand-export" }
+ureq = { version = "3", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+jsonschema = { version = "0.46", default-features = false }
+toml = "0.8"
+thiserror = "2"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+ulid = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "io-std", "time", "signal", "sync", "fs"] }
+clap = { version = "4", features = ["derive", "env"] }
+libc = "0.2"
+dirs = "6"
+tempfile = "3"
+assert_cmd = "2"
+predicates = "3"

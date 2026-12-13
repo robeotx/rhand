@@ -1,0 +1,26 @@
+# Amp (Sourcegraph) execute mode.
+# Sources (fetched 2026-10-21): https://ampcode.com/docs/cli/execute-mode and https://ampcode.com/news/streaming-json.
+# Level: doc-derived, NEVER RUN here.
+# Documented: `-x/--execute <message>` runs one turn, prints the final message, exits; `--stream-json` (requires --execute)
+#   prints one JSON object per line: system(init) / user / assistant / result. result: subtype "success", duration_ms,
+#   is_error, num_turns, result, session_id. Auth for scripts: AMP_API_KEY (sgamp_... access token; the short-lived
+#   `amp login` session token is rejected from env).
+# UNVERIFIED: the non-success result subtypes and whether is_error accompanies them (full schema is in an Appendix not
+#   fetched); `--dangerously-allow-all` was named in the task brief but is NOT on the fetched pages (kept as a
+#   recalled flag; a wrong flag fails loudly at run time). Billing model (credits / ad-supported free tier): not fetched.
+[harnesses.amp]
+display_name = "Amp"
+bin = "amp"
+args = ["--execute", "{prompt}", "--stream-json"]
+prompt = "arg"
+output = "jsonl"
+text_pointer = "/result"
+session_id_pointer = "/session_id"
+success = "json_pointer"
+success_pointer = "/subtype"      # only the result line carries subtype "success" (system line has "init")
+success_equals = "success"
+error_pointer = "/is_error"
+billing_sensitive_env = ["AMP_API_KEY"]
+version_args = ["--version"]
+[harnesses.amp.perms]
+yolo = ["--dangerously-allow-all"]   # recalled, not on the fetched pages

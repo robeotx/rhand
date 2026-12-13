@@ -1,0 +1,3 @@
+Invalid values:
+  Argument: approval-mode, Given: "bogus", Choices: "default", "auto_edit", "yolo", "plan"
+Usage: gemini [options] [command]

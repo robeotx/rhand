@@ -1,0 +1,23 @@
+# Charm Crush via `crush run`.
+# Sources: github.com/charmbracelet/crush README and internal/cmd/run.go read via `gh api` 2026-10-21 (source, not a doc
+#   site). Level: doc/source-derived, NEVER RUN here.
+# From run.go: `run [prompt...]` -- "Run a single prompt in non-interactive mode and exit. The prompt can be provided as
+#   arguments or piped from stdin."; flags -q/--quiet (hide spinner), -v/--verbose, -m/--model ('model' or
+#   'provider/model'), --small-model, --reasoning-effort (levels per model; unsupported values rejected), -s/--session,
+#   -C/--continue. Output is plain text; no JSON mode exists in that command. README: `--yolo` global flag.
+# Auth: BYO provider keys from env (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, ... ) -- these
+#   ARE the billing path (metered), there is no subscription path except via a provider the user configures. Listed below
+#   are the common ones; the README table is longer.
+[harnesses.crush]
+display_name = "Crush"
+bin = "crush"
+args = ["run", "--quiet"]
+prompt = "stdin"
+model_args = ["--model", "{model}"]
+effort_args = ["--reasoning-effort", "{effort}"]
+output = "text"
+success = "exit_code"
+billing_sensitive_env = ["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "MOONSHOT_API_KEY", "ZAI_API_KEY"]
+version_args = ["--version"]
+[harnesses.crush.perms]
+yolo = ["--yolo"]    # README names the flag; its position relative to the `run` subcommand is UNVERIFIED

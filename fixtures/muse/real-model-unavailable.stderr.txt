@@ -1,0 +1,6 @@
+muse: workspace root: /tmp/muse-cap/ws (cwd default)
+muse: Skills: 71 loaded · 1 warning
+muse:   `skills_catalog` was trimmed to fit its size limit (32 KB): 30 descriptions compacted, 0 skill ids omitted
+muse:   Run `muse skills list --source all` for full diagnostics.
+muse: Agent delegation: auto unavailable: workspace is untrusted.
+run ended with Failed: model `muse-wonder-full-1.0` does not exist or you lack access [request_id=4d00cb0e-daf3-4803-9beb-d31460a9e377]

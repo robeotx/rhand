@@ -1,0 +1,2 @@
+{"rhand_api_meta":{"key_env":"RHAND_API_KEY","model":"openai/gpt-4o-mini","url":"https://openrouter.ai/api/v1/chat/completions","wire":"openai"}}
+{"rhand_api_error":{"body":{"error":{"code":401,"message":"API key expired.","metadata":{"headers":{"WWW-Authenticate":"Bearer error=\"invalid_token\", error_description=\"API key expired\""}}}},"retry_after":null,"status":401}}

@@ -1,0 +1,30 @@
+[
+  {
+    "fixture": "codex-rollout.jsonl",
+    "source": "capture-codex-rollout",
+    "source_sha256": "8b0f2479ad12f525c451f33d59239317fd1504e22ff2197999df8e094fe9e4e9",
+    "projection": "All turn_context records projected to type and payload.model; no prompt/tool content",
+    "fixture_sha256": "eefffd27d937a8393ac9e060334e7125503949ab74a35dc5ecfecadfe7484c01"
+  },
+  {
+    "fixture": "codex-stdout.jsonl",
+    "source": "capture-codex-stdout",
+    "source_sha256": "12d32f370bfcce196074337ab26dee03248a7d0134a64258e5e01bd8ea1717c3",
+    "projection": "Unchanged thread.started, turn.started and turn.completed records; all other rows omitted",
+    "fixture_sha256": "e312fb94a91082b339b1dbc996d8b279832233b5a3048ce546060a552d4c0ccd"
+  },
+  {
+    "fixture": "agy-stdout.jsonl",
+    "source": "capture-agy-stdout",
+    "source_sha256": "177be8608353678db0d60980d39040681bef3a5213257dd655b90e26dba845bc",
+    "projection": "Protocol/selection/terminal projection: response IDs, sessionId, protocolVersion, model/thought_level currentValue, empty ack, stopReason and usage; no messages/catalog",
+    "fixture_sha256": "1897a0c9f3b16d45d1f6b080318e988f10fa1eeda2764e902871dc1804217c89"
+  },
+  {
+    "fixture": "claude-stdout.jsonl",
+    "source": "capture-claude-stdout",
+    "source_sha256": "9c36081edc0ca511ddd54524c56c4aa0b8a4015897cf767e44118663f0461cdb",
+    "projection": "Last assistant identity/model with empty content and last result terminal status/identity; all other records and user/tool/answer content omitted",
+    "fixture_sha256": "50364997b4250a3e480b63f9963585c8fb6213a22a47fd552bc6a7fda872ed09"
+  }
+]

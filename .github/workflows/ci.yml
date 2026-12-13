@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+# Read-only token: CI never needs to write to the repo.
+permissions:
+  contents: read
+
+# Every third-party action is pinned to a full commit SHA (the tag is in the comment).
+# To bump one: look up the tag's commit with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>`
+# (dereference annotated tags) and update both the SHA and the comment.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # dtolnay/rust-toolchain selects the toolchain from `with.toolchain`; the pinned
+      # SHA is the head of its `stable` branch (2026-10-16).
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch head
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - name: Check Linux test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y acl git python3
+          command -v git python3 /usr/bin/python3 /usr/bin/setfacl getfacl
+          probe="$(mktemp)"
+          setfacl -m u:nobody:r "$probe"
+          getfacl -cp "$probe" | grep '^user:nobody:r--'
+      - run: cargo build --workspace --locked
+      # Hermetic path: RHAND_LIVE is deliberately unset, so no real harness CLI runs.
+      - run: cargo test --workspace --locked --no-fail-fast
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo fmt --all --check
+
+  msrv:
+    # The declared minimum supported Rust version. Keep in sync with `rust-version` in Cargo.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch head
+        with:
+          toolchain: "1.88"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - run: cargo check --workspace --all-targets --locked
