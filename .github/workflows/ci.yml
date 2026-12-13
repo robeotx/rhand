@@ -25,6 +25,8 @@ jobs:
         with:
           toolchain: stable
           components: clippy, rustfmt
+      - name: Keep Git discovery fixtures outside the checkout and /tmp
+        run: echo "CARGO_TARGET_DIR=$RUNNER_TEMP/rhand-target" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
       - name: Check Linux test prerequisites
         run: |
@@ -36,7 +38,13 @@ jobs:
           getfacl -cp "$probe" | grep '^user:nobody:r--'
       - run: cargo build --workspace --locked
       # Hermetic path: RHAND_LIVE is deliberately unset, so no real harness CLI runs.
-      - run: cargo test --workspace --locked --no-fail-fast
+      - name: Test the workspace
+        run: |
+          # Muse checks every ancestor for writable ACLs, including the runner's /home.
+          sudo install -d -m 700 -o "$(id -u)" -g "$(id -g)" /rhand-test-home
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+          HOME=/rhand-test-home cargo test --workspace --locked --no-fail-fast
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo fmt --all --check
 
